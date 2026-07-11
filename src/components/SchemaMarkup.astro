@@ -1,0 +1,86 @@
+---
+interface Props {
+  type: 'Organization' | 'LocalBusiness' | 'FAQPage' | 'Article';
+  data: any;
+}
+
+const { type, data } = Astro.props;
+
+let schema: any = {};
+
+if (type === 'Organization') {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Monte-Escalier Pyrénées-Atlantiques",
+    "url": "https://monte-escalier-pyrenees-atlantiques.fr",
+    "logo": "https://monte-escalier-pyrenees-atlantiques.fr/images/logo.png",
+    "description": "Service de conseil et devis gratuit pour l'installation de monte-escaliers seniors et PMR dans les Pyrénées-Atlantiques (64).",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pau",
+      "postalCode": "64000",
+      "addressRegion": "Nouvelle-Aquitaine",
+      "addressCountry": "FR"
+    }
+  };
+} else if (type === 'LocalBusiness') {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": data.name || "Monte-Escalier Pyrénées-Atlantiques",
+    "description": data.description || "Installation et devis de monte-escaliers dans les Pyrénées-Atlantiques.",
+    "url": data.url || "https://monte-escalier-pyrenees-atlantiques.fr",
+    "telephone": data.telephone || "05 59 00 00 00",
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": data.street || "",
+      "addressLocality": data.locality || "Pau",
+      "postalCode": data.postalCode || "64000",
+      "addressRegion": "Pyrénées-Atlantiques",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": data.latitude || 43.2951,
+      "longitude": data.longitude || -0.3708
+    }
+  };
+} else if (type === 'FAQPage') {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": data.map((item: any) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  };
+} else if (type === 'Article') {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": data.title,
+    "description": data.description,
+    "image": data.image ? `https://monte-escalier-pyrenees-atlantiques.fr${data.image}` : "https://monte-escalier-pyrenees-atlantiques.fr/images/hero-monte-escalier-pyrenees-atlantiques.png",
+    "datePublished": data.publishDate || "2026-07-06",
+    "author": {
+      "@type": "Person",
+      "name": data.author || "Conseiller Mobilité Senior"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Monte-Escalier Pyrénées-Atlantiques",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://monte-escalier-pyrenees-atlantiques.fr/images/logo.png"
+      }
+    }
+  };
+}
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import StepsForm from '../components/StepsForm.astro';
+---
+<Layout title="Simulation Subventions & Devis Monte-Escalier Pyrénées-Atlantiques (64)" activeTab="devis">
+  <Breadcrumb items={[{ label: "Demande de Devis & Subventions" }]} />
+
+  <section style="padding: 60px 0; background: white;">
+    <div class="container" style="max-width: 800px; text-align: center;">
+      <span class="badge-pill" style="margin-bottom:15px;">Simulateur Gratuit</span>
+      <h1 style="font-size:32px; color:var(--primary); margin-bottom:15px;">Calculez vos aides & Obtenez 3 Devis Comparatifs</h1>
+      <p style="font-size:16px; color:var(--text-muted); line-height:1.6; margin-bottom:40px; max-width:650px; margin-left:auto; margin-right:auto;">
+        Remplissez notre formulaire sécurisé en 4 étapes. Vos données sont cryptées et transmises exclusivement aux installateurs agréés RGE actifs dans les Pyrénées-Atlantiques (64).
+      </p>
+
+      <div style="margin-top:20px; text-align:left;">
+        <StepsForm />
+      </div>
+
+      <div style="margin-top:40px; border-top:1px solid var(--border-color); padding-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:30px; text-align:left; font-size:14px; color:var(--text-muted);">
+        <div>
+          <h4 style="color:var(--text); margin-bottom:8px;">🔒 Sécurité des informations</h4>
+          <p>Vos informations de contact sont protégées par le protocole SSL de bout en bout et traitées en stricte conformité avec le RGPD et la CNIL.</p>
+        </div>
+        <div>
+          <h4 style="color:var(--text); margin-bottom:8px;">⏱️ Zéro engagement, 100% gratuit</h4>
+          <p>Aucun frais d'inscription ou d'évaluation. Vous restez totalement libre de donner suite ou non aux propositions reçues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

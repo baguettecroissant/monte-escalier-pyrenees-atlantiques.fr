@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import StepsForm from '../components/StepsForm.astro';
+
+const activeTab = 'basque';
+---
+<Layout title="Monte-Escalier en Maison Basque traditionnelle (Etxe) — Solutions 64" activeTab={activeTab} description="Comment adapter un monte-escalier électrique dans une maison traditionnelle basque ou béarnaise avec escalier ancien en bois massif ?">
+  <Breadcrumb items={[{ label: "Solutions Maison Basque" }]} />
+
+  <!-- Hero sub header -->
+  <section style="background:linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%); padding: 50px 0; color: white; text-align: center;">
+    <div class="container">
+      <span class="badge-pill" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white; margin-bottom:15px;">
+        Patrimoine & Sécurité
+      </span>
+      <h1 style="font-size:32px;">Le Monte-Escalier adapté aux Maisons Basques (Etxe)</h1>
+      <p style="font-size:18px; margin-top:10px; opacity:0.9;">
+        Aménager le confort à domicile tout en respectant l'âme et la structure en chêne de vos escaliers anciens.
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed content -->
+  <section style="padding:60px 0; background:white;">
+    <div class="container two-column-layout" style="align-items:flex-start;">
+      
+      <div style="font-size:16px; line-height:1.7; color:var(--text);">
+        <h2 style="font-size:24px; color:var(--primary); margin-bottom:15px;">Le défi des escaliers rustiques centenaires</h2>
+        <p style="margin-bottom:15px;">
+          Les maisons traditionnelles basques ou béarnaises possèdent un charme incomparable avec leurs boiseries d'époque. Cependant, les escaliers y sont souvent étroits (moins de 75 cm de largeur), pentus et dotés de virages en quart-tournant irréguliers. 
+        </p>
+        <p style="margin-bottom:20px;">
+          L'installation d'un monte-escalier y est parfaitement possible grâce à des techniques modernes spécifiques :
+        </p>
+
+        <h3 style="font-size:18px; color:var(--primary); margin-bottom:10px;">1. Modélisation photogrammétrique 3D</h3>
+        <p style="margin-bottom:20px;">
+          Nos installateurs partenaires dans les Pyrénées-Atlantiques utilisent un équipement laser pour scanner l'escalier en 3D. Le rail est ensuite fabriqué sur mesure au millimètre près pour suivre fidèlement la courbe en épousant la rambarde au plus près, libérant un maximum d'espace de passage.
+        </p>
+
+        <h3 style="font-size:18px; color:var(--primary); margin-bottom:10px;">2. Fixations respectueuses du bois</h3>
+        <p style="margin-bottom:20px;">
+          Les supports du rail sont ancrés directement dans les marches en bois massif (chêne, châtaignier) par des visseries adaptées qui répartissent la charge sans altérer la solidité structurelle de l'escalier. Aucun ancrage n'est fait dans les cloisons ou les colombages en torchis.
+        </p>
+
+        <h3 style="font-size:18px; color:var(--primary); margin-bottom:10px;">3. Intégration esthétique discrète</h3>
+        <p style="margin-bottom:20px;">
+          Les fabricants proposent désormais des teintes de rails assorties aux bois anciens (marron rustique, noir mat, sable) et des fauteuils pliables très compacts (moins de 35 cm d'encombrement replié) pour que l'escalier reste praticable pour les autres membres de la famille.
+        </p>
+      </div>
+
+      <aside style="position:sticky; top:100px;">
+        <h3 style="font-size:18px; color:var(--primary); margin-bottom:15px; text-align:center;">Planifier une visite technique</h3>
+        <StepsForm />
+      </aside>
+
+    </div>
+  </section>
+</Layout>

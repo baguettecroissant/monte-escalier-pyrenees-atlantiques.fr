@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://monte-escalier-pyrenees-atlantiques.fr/sitemap-index.xml

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import StepsForm from '../components/StepsForm.astro';
+
+const activeTab = 'aides';
+---
+<Layout title="Aides Financières Monte-Escalier Pyrénées-Atlantiques (64) — MaPrimeAdapt' & APA" activeTab={activeTab} description="Tout savoir sur les subventions 2026 pour faire installer un monte-escalier dans le 64 : APA du Conseil Départemental, crédit d'impôt et MaPrimeAdapt'.">
+  <Breadcrumb items={[{ label: "Guide Aides Financières" }]} />
+
+  <!-- Hero sub header -->
+  <section style="background:linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%); padding: 50px 0; color: white; text-align: center;">
+    <div class="container">
+      <span class="badge-pill" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white; margin-bottom:15px;">
+        Subventions 2026
+      </span>
+      <h1 style="font-size:32px;">Aides et Subventions pour Monte-Escalier dans le 64</h1>
+      <p style="font-size:18px; margin-top:10px; opacity:0.9;">
+        Comment financer vos travaux de maintien à domicile avec l'Anah et le Département ?
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed content -->
+  <section style="padding:60px 0; background:white;">
+    <div class="container two-column-layout" style="align-items:flex-start;">
+      
+      <div style="font-size:16px; line-height:1.7; color:var(--text);">
+        <h2 style="font-size:24px; color:var(--primary); margin-bottom:15px;">1. MaPrimeAdapt' : Financement national de l'Anah</h2>
+        <p style="margin-bottom:15px;">
+          Depuis le 1er janvier 2024, le dispositif <strong>MaPrimeAdapt'</strong> piloté par l'Agence Nationale de l'Habitat (Anah) centralise les aides à l'adaptation. Il s'adresse aux propriétaires occupants et locataires sous conditions de ressources :
+        </p>
+        <ul style="margin-bottom:20px; padding-left:20px;">
+          <li style="margin-bottom:8px;">✔️ <strong>Revenus très modestes</strong> : Prise en charge de <strong>70% HT</strong> des travaux (jusqu'à 15 400 € d'aide).</li>
+          <li style="margin-bottom:8px;">✔️ <strong>Revenus modestes</strong> : Prise en charge de <strong>50% HT</strong> des travaux (jusqu'à 11 000 € d'aide).</li>
+        </ul>
+        <p style="margin-bottom:25px;">
+          Cette subvention s'applique directement à la pose d'un monte-escalier électrique pour les retraités de plus de 70 ans ou de 60-69 ans justifiant d'une perte d'autonomie (classement GIR).
+        </p>
+
+        <h2 style="font-size:24px; color:var(--primary); margin-bottom:15px;">2. L'APA 64 : L'aide autonomie départementale</h2>
+        <p style="margin-bottom:15px;">
+          Le <strong>Conseil Départemental des Pyrénées-Atlantiques (CD 64)</strong> propose l'Allocation Personnalisée d'Autonomie (APA) à domicile pour financer les aménagements prescrits par son équipe médico-sociale :
+        </p>
+        <ul style="margin-bottom:20px; padding-left:20px;">
+          <li style="margin-bottom:8px;">✔️ Réservée aux personnes âgées de 60 ans et plus.</li>
+          <li style="margin-bottom:8px;">✔️ Éligibilité basée sur la perte d'autonomie (GIR 1 à 4).</li>
+          <li style="margin-bottom:8px;">✔️ Le plan d'aide peut financer la pose, l'entretien ou l'abonnement du monte-escalier.</li>
+        </ul>
+        <p style="margin-bottom:25px;">
+          Les dossiers peuvent être retirés dans les mairies de Pau, Bayonne, Anglet, Biarritz, ou directement auprès des délégations départementales de la solidarité.
+        </p>
+
+        <h2 style="font-size:24px; color:var(--primary); margin-bottom:15px;">3. Crédit d'Impôt Accessibilité & TVA 5.5%</h2>
+        <p style="margin-bottom:15px;">
+          L'installation d'un fauteuil monte-escalier par un professionnel certifié RGE vous rend éligible à :
+        </p>
+        <ul style="margin-bottom:20px; padding-left:20px;">
+          <li style="margin-bottom:8px;">✔️ Un <strong>crédit d'impôt direct de 25%</strong> sur le reste à charge (plafonné à 5000 € pour une personne seule, 10000 € pour un couple).</li>
+          <li style="margin-bottom:8px;">✔️ Une <strong>TVA ultra-réduite à 5.5%</strong> directement appliquée sur la facture de fourniture et de pose.</li>
+        </ul>
+      </div>
+
+      <aside style="position:sticky; top:100px;">
+        <h3 style="font-size:18px; color:var(--primary); margin-bottom:15px; text-align:center;">Simuler mon reste à charge</h3>
+        <StepsForm />
+      </aside>
+
+    </div>
+  </section>
+</Layout>

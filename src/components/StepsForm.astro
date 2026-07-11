@@ -1,0 +1,276 @@
+---
+import communes from '../data/communes.json';
+
+// Create a map of zipcode to city names for fast client-side lookup
+const zipToCityMap = communes.reduce((acc, c) => {
+  acc[c.codePostal] = c.nom;
+  return acc;
+}, {} as Record<string, string>);
+---
+<form id="lead-steps-form" action="/api/lead" method="POST" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-md); position: relative; max-width: 500px; margin: 0 auto;">
+  
+  <!-- Step progress bar -->
+  <div class="form-step-progress-row">
+    <div class="progress-dot active" data-step-indicator="1"></div>
+    <div class="progress-dot" data-step-indicator="2"></div>
+    <div class="progress-dot" data-step-indicator="3"></div>
+    <div class="progress-dot" data-step-indicator="4"></div>
+  </div>
+
+  <!-- Step 1: Configuration Escalier -->
+  <div class="form-step-section active" data-step="1">
+    <h2 style="font-size: 20px; color: var(--primary); margin-bottom: 8px; text-align: center;">Votre type d'escalier</h2>
+    <p class="subtitle" style="font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 25px;">Quel modèle convient le mieux à vos besoins ?</p>
+    
+    <div class="form-group">
+      <label class="option-select-card">
+        <input type="radio" name="stair_type" value="droit" checked />
+        <strong>Escalier droit</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Sans virage ni palier intermédiaire.</span>
+      </label>
+      
+      <label class="option-select-card">
+        <input type="radio" name="stair_type" value="tournant" />
+        <strong>Escalier tournant</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Avec virages, angles, colimaçon ou paliers.</span>
+      </label>
+      
+      <label class="option-select-card">
+        <input type="radio" name="stair_type" value="exterieur" />
+        <strong>Escalier extérieur</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Pour l'accès extérieur (terrasse, perron, jardin).</span>
+      </label>
+
+      <label class="option-select-card">
+        <input type="radio" name="stair_type" value="fauteuil_pmr" />
+        <strong>Plateforme élévatrice PMR</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Solution spécifique pour fauteuil roulant.</span>
+      </label>
+    </div>
+
+    <div class="form-actions-row">
+      <button type="button" class="btn-primary next-step-trigger" style="width:100%;">Continuer &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Timeline / Urgency -->
+  <div class="form-step-section" data-step="2">
+    <h2 style="font-size: 20px; color: var(--primary); margin-bottom: 8px; text-align: center;">Délai du projet</h2>
+    <p class="subtitle" style="font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 25px;">Quand souhaitez-vous installer l'appareil ?</p>
+    
+    <div class="form-group">
+      <label class="option-select-card">
+        <input type="radio" name="timeline" value="urgent" checked />
+        <strong>Moins d'un mois (Urgent)</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Pour un retour d'hospitalisation ou perte d'autonomie rapide.</span>
+      </label>
+      
+      <label class="option-select-card">
+        <input type="radio" name="timeline" value="1_to_3_months" />
+        <strong>Sous 1 à 3 mois</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Projet planifié pour sécuriser la maison.</span>
+      </label>
+      
+      <label class="option-select-card">
+        <input type="radio" name="timeline" value="plus_3_months" />
+        <strong>Plus de 3 mois</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Projet à moyen terme ou résidence secondaire.</span>
+      </label>
+
+      <label class="option-select-card">
+        <input type="radio" name="timeline" value="information" />
+        <strong>Simple demande d'information</strong>
+        <span style="display:block; font-size:13px; color:var(--text-muted); margin-top:4px;">Pour obtenir un catalogue de prix et des conseils.</span>
+      </label>
+    </div>
+
+    <div class="form-actions-row">
+      <button type="button" class="btn-secondary prev-step-trigger">&larr; Retour</button>
+      <button type="button" class="btn-primary next-step-trigger">Continuer &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Postal Code / Localization -->
+  <div class="form-step-section" data-step="3">
+    <h2 style="font-size: 20px; color: var(--primary); margin-bottom: 8px; text-align: center;">Votre localisation dans le 64</h2>
+    <p class="subtitle" style="font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 25px;">Afin de valider l'éligibilité aux subventions régionales 64</p>
+    
+    <div class="form-group">
+      <label for="zipcode_field">Code postal des Pyrénées-Atlantiques (64)</label>
+      <input type="text" id="zipcode_field" name="zipcode" class="form-control" placeholder="Ex: 64000" pattern="^64\d{3}$" maxlength="5" required />
+      <span class="input-tip">Doit correspondre à une commune des Pyrénées-Atlantiques (commençant par 64).</span>
+      <div id="zip-error-alert" class="zip-validation-alert error" style="display:none;"></div>
+      <div id="zip-success-alert" class="zip-validation-alert success" style="display:none;"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="city_field">Ville de résidence</label>
+      <input type="text" id="city_field" name="city" class="form-control" placeholder="Ville" readonly required />
+      <span class="input-tip">Déterminée automatiquement à partir de votre code postal.</span>
+    </div>
+
+    <div class="form-actions-row">
+      <button type="button" class="btn-secondary prev-step-trigger">&larr; Retour</button>
+      <button type="button" id="validate-zip-step-btn" class="btn-primary next-step-trigger" disabled>Continuer &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Contact details -->
+  <div class="form-step-section" data-step="4">
+    <h2 style="font-size: 20px; color: var(--primary); margin-bottom: 8px; text-align: center;">Vos coordonnées de contact</h2>
+    <p class="subtitle" style="font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 25px;">Où envoyer votre estimation d'aides ?</p>
+    
+    <div class="form-group" style="display:flex; gap:15px; margin-bottom:15px;">
+      <label style="flex:1; cursor:pointer;">
+        <input type="radio" name="civility" value="Mme" checked /> Mme
+      </label>
+      <label style="flex:1; cursor:pointer;">
+        <input type="radio" name="civility" value="M." /> M.
+      </label>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="firstname_field">Prénom</label>
+        <input type="text" id="firstname_field" name="firstname" class="form-control" placeholder="Ex: Jean" required />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="lastname_field">Nom</label>
+        <input type="text" id="lastname_field" name="lastname" class="form-control" placeholder="Ex: Dupuis" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email_field">Adresse e-mail</label>
+      <input type="email" id="email_field" name="email" class="form-control" placeholder="nom@exemple.fr" required />
+    </div>
+
+    <div class="form-group">
+      <label for="phone_field">Numéro de téléphone</label>
+      <input type="tel" id="phone_field" name="phone" class="form-control" placeholder="Ex: 06 12 34 56 78" pattern="^(0|\+33)[1-9]([-. ]?[0-9]{2}){4}$" required />
+      <span class="input-tip">Indispensable pour valider votre dossier technique de subventions.</span>
+      <div id="phone-error-alert" class="zip-validation-alert error" style="display:none;"></div>
+    </div>
+
+    <div class="form-actions-row">
+      <button type="button" class="btn-secondary prev-step-trigger">&larr; Retour</button>
+      <button type="submit" id="submit-lead-form-btn" class="btn-primary">Finaliser ma demande &rarr;</button>
+    </div>
+  </div>
+
+</form>
+
+<script define:vars={{ zipToCityMap }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('lead-steps-form');
+    if (!form) return;
+
+    const steps = form.querySelectorAll('.form-step-section');
+    const dots = form.querySelectorAll('.progress-dot');
+    
+    let currentStepIdx = 0;
+
+    // Next triggers
+    form.querySelectorAll('.next-step-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Validate inputs in active step
+        const activeSection = steps[currentStepIdx];
+        const inputs = activeSection.querySelectorAll('input, select');
+        let valid = true;
+
+        inputs.forEach(input => {
+          if (!input.checkValidity()) {
+            input.reportValidity();
+            valid = false;
+          }
+        });
+
+        if (valid) {
+          goToStep(currentStepIdx + 1);
+        }
+      });
+    });
+
+    // Prev triggers
+    form.querySelectorAll('.prev-step-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        goToStep(currentStepIdx - 1);
+      });
+    });
+
+    const goToStep = (stepIdx) => {
+      if (stepIdx < 0 || stepIdx >= steps.length) return;
+      
+      steps[currentStepIdx].classList.remove('active');
+      dots[currentStepIdx].classList.remove('active');
+
+      currentStepIdx = stepIdx;
+
+      steps[currentStepIdx].classList.add('active');
+      dots[currentStepIdx].classList.add('active');
+      
+      // Update completion classes for progress dots
+      dots.forEach((dot, idx) => {
+        if (idx < currentStepIdx) {
+          dot.classList.add('completed');
+        } else {
+          dot.classList.remove('completed');
+        }
+      });
+    };
+
+    // Zip code client lookup validation
+    const zipInput = document.getElementById('zipcode_field');
+    const cityInput = document.getElementById('city_field');
+    const zipError = document.getElementById('zip-error-alert');
+    const zipSuccess = document.getElementById('zip-success-alert');
+    const zipNextBtn = document.getElementById('validate-zip-step-btn');
+
+    if (zipInput && cityInput) {
+      zipInput.addEventListener('input', () => {
+        const val = zipInput.value.trim();
+        zipError.style.display = 'none';
+        zipSuccess.style.display = 'none';
+        cityInput.value = '';
+        zipNextBtn.disabled = true;
+
+        if (val.length === 5) {
+          if (!/^64\d{3}$/.test(val)) {
+            zipError.textContent = "Seuls les codes postaux des Pyrénées-Atlantiques (64) sont éligibles.";
+            zipError.style.display = 'block';
+            return;
+          }
+
+          const matchedCity = zipToCityMap[val];
+          if (matchedCity) {
+            cityInput.value = matchedCity;
+            zipSuccess.textContent = `✅ Commune détectée : ${matchedCity}`;
+            zipSuccess.style.display = 'block';
+            zipNextBtn.disabled = false;
+          } else {
+            zipError.textContent = "Code postal non répertorié ou population insuffisante dans le 64.";
+            zipError.style.display = 'block';
+          }
+        }
+      });
+    }
+
+    // Phone validation
+    const phoneInput = document.getElementById('phone_field');
+    const phoneError = document.getElementById('phone-error-alert');
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => {
+        const val = phoneInput.value.trim().replace(/\s+/g, '');
+        phoneError.style.display = 'none';
+
+        if (val.length >= 10) {
+          if (!/^(0|\+33)[1-9][0-9]{8}$/.test(val)) {
+            phoneError.textContent = "Numéro de téléphone mobile ou fixe invalide.";
+            phoneError.style.display = 'block';
+          }
+        }
+      });
+    }
+  });
+</script>
