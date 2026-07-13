@@ -152,6 +152,8 @@ const zipToCityMap = communes.reduce((acc, c) => {
       <div id="phone-error-alert" class="zip-validation-alert error" style="display:none;"></div>
     </div>
 
+    <div id="form-errors" class="zip-validation-alert error" style="display:none; margin-top:15px;"></div>
+
     <div class="form-actions-row">
       <button type="button" class="btn-secondary prev-step-trigger">&larr; Retour</button>
       <button type="submit" id="submit-lead-form-btn" class="btn-primary">Finaliser ma demande &rarr;</button>
@@ -167,6 +169,8 @@ const zipToCityMap = communes.reduce((acc, c) => {
 
     const steps = form.querySelectorAll('.form-step-section');
     const dots = form.querySelectorAll('.progress-dot');
+    const formErrors = document.getElementById('form-errors');
+    const submitBtn = document.getElementById('submit-lead-form-btn');
     
     let currentStepIdx = 0;
 
@@ -272,5 +276,76 @@ const zipToCityMap = communes.reduce((acc, c) => {
         }
       });
     }
+
+    // Form Submission Override
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (formErrors) {
+        formErrors.style.display = 'none';
+        formErrors.innerHTML = '';
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi en cours...';
+      }
+
+      const formData = new FormData(form);
+      const stairType = formData.get('stair_type') || 'droit';
+      const timeline = formData.get('timeline') || 'urgent';
+      const zipcode = formData.get('zipcode') || '';
+      const city = formData.get('city') || '';
+      const civility = formData.get('civility') || 'Mme';
+      const firstname = formData.get('firstname') || '';
+      const lastname = formData.get('lastname') || '';
+      const email = formData.get('email') || '';
+      const phone = formData.get('phone') || '';
+
+      const payload = {
+        nom: lastname.trim(),
+        prenom: firstname.trim(),
+        email: email.trim(),
+        tel: phone.trim(),
+        adresse: 'Adresse non renseignée',
+        cp: zipcode.trim(),
+        ville: city.trim(),
+        catId: 144,
+        typeBien: '1',
+        situation: '1',
+        chauffageActuel: `Monte-escalier: ${stairType}, Civilité: ${civility}, Délai: ${timeline}`,
+        delais: timeline === 'urgent' ? '1' : timeline === '1_to_3_months' ? '2' : '4',
+        pageUrl: window.location.href
+      };
+
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.errors?.join('<br/>') || 'Une erreur est survenue lors de la soumission de votre projet.');
+        }
+
+        window.location.href = `/confirmation?devis_id=${data.devis_id}&devis_hash=${data.devis_hash}&prenom=${encodeURIComponent(payload.prenom)}&ville=${encodeURIComponent(payload.ville)}&cat=${payload.catId}`;
+
+      } catch (err) {
+        console.error(err);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Finaliser ma demande →';
+        }
+        if (formErrors) {
+          formErrors.style.display = 'block';
+          formErrors.innerHTML = err.message || 'Une erreur est survenue lors de l\'envoi du devis. Veuillez réessayer.';
+        }
+      }
+    });
   });
 </script>
